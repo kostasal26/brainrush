@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101426">
+<meta name="description" content="BrainRush — quick daily brain challenges, logic puzzles and number games.">
+<title>BrainRush — Daily Brain Challenge</title>
+<style>
+:root{color-scheme:dark;--bg:#101426;--panel:#191f36;--line:#303957;--text:#f4f6ff;--muted:#aab3ce;--accent:#8b7cff;--green:#38d99b;--red:#ff7185}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#22264b 0,#101426 55%);color:var(--text);font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+main{width:min(720px,100%);margin:auto;padding:24px 16px 40px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:8px 0 24px}.eyebrow{font-size:11px;letter-spacing:2px;color:var(--muted);font-weight:800}.brand{font-size:30px;font-weight:900;letter-spacing:-1px}.brand span{color:var(--accent)}.scorebox{text-align:right}.scorebox small,.stat small{display:block;color:var(--muted);font-size:11px;font-weight:800;letter-spacing:1px}.score{font-size:27px;font-weight:900}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}.stat,.game,.welcome,.result{background:rgba(25,31,54,.94);border:1px solid var(--line);border-radius:18px;padding:15px}.stat{text-align:center}.stat b{font-size:19px}.game{padding:20px}.meta{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:15px}.tag{font-size:11px;font-weight:800;letter-spacing:1px;background:#302b58;color:#d9d3ff;border-radius:30px;padding:6px 10px}.bar{height:7px;background:#303957;border-radius:20px;overflow:hidden}.fill{height:100%;width:100%;background:linear-gradient(90deg,#8b7cff,#38d99b);transition:width .2s}.question{font-size:clamp(21px,5vw,29px);line-height:1.25;font-weight:850;margin:25px 0;min-height:74px}.answers{display:grid;gap:10px}.answer{border:1px solid var(--line);border-radius:12px;padding:13px 15px;text-align:left;background:#202844;color:var(--text);font-size:16px;font-weight:700;cursor:pointer}.answer:focus-visible,button:focus-visible{outline:3px solid #b5adff;outline-offset:3px}.answer:disabled{cursor:default;opacity:1}.answer.correct{border-color:var(--green);background:#143c36}.answer.wrong{border-color:var(--red);background:#482634}.feedback{min-height:48px;color:var(--muted);font-size:14px;padding-top:13px}.btn{width:100%;border:0;border-radius:12px;padding:13px 16px;background:var(--accent);color:white;font-weight:850;font-size:16px;cursor:pointer}.btn:disabled{opacity:.4;cursor:not-allowed}.result{text-align:center;margin-top:14px}.result h2{font-size:26px;margin:4px}.hidden{display:none!important}.foot{text-align:center;color:var(--muted);font-size:11px;letter-spacing:1.5px;margin-top:20px}
+@media(min-width:560px){main{padding-top:38px}.game{padding:26px}.answers{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<main>
+<header class="top">
+ <div><div class="eyebrow">THINK FAST. THINK SMART.</div><div class="brand">🧠 BrainRush<span>.</span></div></div>
+ <div class="scorebox"><small>YOUR SCORE</small><div class="score" id="score">0</div></div>
+</header>
+<section class="stats" aria-label="Game statistics">
+ <div class="stat"><div>⚡</div><b id="round">1/10</b><small>ROUND</small></div>
+ <div class="stat"><div>🔥</div><b id="streak">0</b><small>STREAK</small></div>
+ <div class="stat"><div>⏱️</div><b id="time">15s</b><small>TIME LEFT</small></div>
+</section>
+<section class="game">
+ <div class="meta"><span class="eyebrow">CHALLENGE</span><span class="tag" id="category">NUMBER LOGIC</span></div>
+ <div class="bar"><div class="fill" id="timerbar"></div></div>
+ <h1 class="question" id="question">Loading challenge…</h1>
+ <div class="answers" id="answers"></div>
+ <div class="feedback" id="feedback" aria-live="polite">Choose the correct answer!</div>
+ <button class="btn" id="next" disabled>Next challenge →</button>
+</section>
+<section class="result hidden" id="result" aria-live="polite">
+ <div style="font-size:42px">🏆</div><h2>Challenge complete!</h2>
+ <p id="resultText"></p><button class="btn" id="restart">Play again</button>
+</section>
+<div class="foot">BRAINRUSH · TRAIN YOUR BRAIN DAILY</div>
+</main>
+<script>
+(()=>{
+const bank=[
+{c:"NUMBER LOGIC",q:"What comes next? 2, 4, 8, 16, ?",a:["24","30","32","36"],x:2,e:"Each number is multiplied by 2."},
+{c:"MATH",q:"What is 15% of 200?",a:["15","20","30","40"],x:2,e:"0.15 × 200 = 30."},
+{c:"LOGIC",q:"A farmer has 17 sheep. All but 9 run away. How many remain?",a:["8","9","17","0"],x:1,e:"All but 9 means 9 remain."},
+{c:"NUMBER LOGIC",q:"What comes next? 1, 1, 2, 3, 5, 8, ?",a:["11","12","13","15"],x:2,e:"Each number is the sum of the previous two."},
+{c:"PATTERNS",q:"Which number does not belong?",a:["4","9","16","20"],x:3,e:"4, 9 and 16 are perfect squares."},
+{c:"MATH",q:"If 3 machines make 3 toys in 3 minutes, how long do 6 machines need to make 6 toys?",a:["1.5 minutes","3 minutes","6 minutes","9 minutes"],x:1,e:"Each machine makes one toy in 3 minutes."},
+{c:"LOGIC",q:"You pass the person in second place in a race. What place are you now?",a:["First","Second","Third","Last"],x:1,e:"You take their second-place position."},
+{c:"NUMBER LOGIC",q:"What comes next? 100, 90, 81, 73, ?",a:["64","66","65","63"],x:2,e:"Subtract 10, then 9, then 8, then 7."},
+{c:"MATH",q:"A dozen eggs costs €3. How much do 4 eggs cost?",a:["€0.50","€0.75","€1","€1.50"],x:2,e:"Each egg costs €0.25."},
+{c:"LOGIC",q:"How many months have 28 days?",a:["1","2","6","12"],x:3,e:"All 12 months have at least 28 days."},
+{c:"PATTERNS",q:"If CAT = 3, DOG = 3 and ELEPHANT = 8, what does TIGER equal?",a:["4","5","6","7"],x:1,e:"The number represents the letters in each word."},
+{c:"MATH",q:"What is 12 × 12?",a:["124","132","144","154"],x:2,e:"12 × 12 = 144."}
+];
+const $=id=>document.getElementById(id);
+let questions=[],idx=0,score=0,streak=0,remaining=15,timer=null,locked=false;
+const shuffle=a=>[...a].sort(()=>Math.random()-.5);
+function start(){clearInterval(timer);questions=shuffle(bank).slice(0,10);idx=0;score=0;streak=0;$("result").classList.add("hidden");$("score").textContent="0";$("streak").textContent="0";show()}
+function show(){locked=false;remaining=15;const q=questions[idx];$("round").textContent=`${idx+1}/10`;$("category").textContent=q.c;$("question").textContent=q.q;$("feedback").textContent="Choose the correct answer!";$("next").disabled=true;$("next").textContent=idx===9?"See results →":"Next challenge →";$("time").textContent="15s";$("timerbar").style.width="100%";$("answers").replaceChildren();q.a.forEach((v,i)=>{const b=document.createElement("button");b.className="answer";b.textContent=String.fromCharCode(65+i)+".  "+v;b.addEventListener("click",()=>answer(i));$("answers").append(b)});clearInterval(timer);timer=setInterval(()=>{remaining--;$("time").textContent=remaining+"s";$("timerbar").style.width=(remaining/15*100)+"%";if(remaining<=0){clearInterval(timer);answer(-1)}},1000)}
+function answer(i){if(locked)return;locked=true;clearInterval(timer);const q=questions[idx];[...$("answers").children].forEach((b,j)=>{b.disabled=true;if(j===q.x)b.classList.add("correct");if(j===i&&i!==q.x)b.classList.add("wrong")});if(i===q.x){const pts=10+remaining*2;score+=pts;streak++;$("feedback").textContent=`✓ Correct! +${pts} points. ${q.e}`}else{streak=0;$("feedback").textContent=(i===-1?"⌛ Time is up! ":"✗ Not quite. ")+q.e}$("score").textContent=score;$("streak").textContent=streak;$("next").disabled=false}
+function finish(){clearInterval(timer);$("question").textContent="You completed all 10 challenges!";$("answers").replaceChildren();$("feedback").textContent="";$("next").disabled=true;$("result").classList.remove("hidden");$("resultText").textContent=`You scored ${score} points. `+(score>=250?"Outstanding brainpower!":score>=150?"Great work!":"Keep practising — you can improve!")}
+$("next").addEventListener("click",()=>{if(!locked)return;if(idx===9)finish();else{idx++;show()}});$("restart").addEventListener("click",start);start();
+})();
+</script>
+</body>
+</html>
