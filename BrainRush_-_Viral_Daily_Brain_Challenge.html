@@ -1,0 +1,1149 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BrainRush — Daily Brain Challenge & IQ Sprint</title>
+  <meta name="description" content="Test your reflexes, logic, and mental speed in 60 seconds. Compare your daily Brain Score with friends!" />
+  
+  <!-- Open Graph / Social Sharing Meta Tags (Crucial for Viral Links) -->
+  <meta property="og:title" content="BrainRush — Can you beat my Daily Brain Score?" />
+  <meta property="og:description" content="10 fast-paced brain challenges. Same puzzles worldwide every day. Play free!" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://kostasal26.github.io/brainrush/" />
+
+  <!-- Google Fonts: Inter & Space Grotesk -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@700;800&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Space Grotesk', 'sans-serif'],
+          },
+          animation: {
+            'pulse-fast': 'pulse 1s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+            'bounce-short': 'bounce 0.5s ease-in-out 1',
+            'shake': 'shake 0.4s cubic-bezier(.36,.07,.19,.97) both',
+            'pop': 'pop 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards',
+          },
+          keyframes: {
+            shake: {
+              '10%, 90%': { transform: 'translate3d(-2px, 0, 0)' },
+              '20%, 80%': { transform: 'translate3d(4px, 0, 0)' },
+              '30%, 50%, 70%': { transform: 'translate3d(-6px, 0, 0)' },
+              '40%, 60%': { transform: 'translate3d(6px, 0, 0)' }
+            },
+            pop: {
+              '0%': { transform: 'scale(0.92)', opacity: '0' },
+              '100%': { transform: 'scale(1)', opacity: '1' }
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Canvas Confetti for High Score Celebration -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+  <!-- =====================================================================
+       MONETIZATION SETUP: GOOGLE ADSENSE / ADSTERRA / MONETAG
+       Paste your AdSense Auto-Ads script tag right below this comment once approved!
+       Example:
+       <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
+  ====================================================================== -->
+
+  <style>
+    body {
+      background-color: #090d16;
+      background-image: 
+        radial-gradient(at 0% 0%, rgba(16, 185, 129, 0.12) 0px, transparent 50%),
+        radial-gradient(at 100% 0%, rgba(139, 92, 246, 0.14) 0px, transparent 50%),
+        radial-gradient(at 50% 100%, rgba(245, 158, 11, 0.08) 0px, transparent 50%);
+      background-attachment: fixed;
+      color: #f8fafc;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .glass-card {
+      background: rgba(15, 23, 42, 0.72);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.6);
+    }
+
+    .btn-option {
+      transition: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .btn-option:active {
+      transform: scale(0.96);
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: #090d16; }
+    ::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 9999px; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between antialiased">
+
+  <!-- =====================================================================
+       TOP MONETIZATION SLOT: LEADERBOARD BANNER (728x90 Desktop / 320x50 Mobile)
+       Replace the placeholder inner div with your AdSense / Adsterra Display Unit
+  ====================================================================== -->
+  <div id="ad-top-container" class="w-full max-w-3xl mx-auto pt-3 px-4">
+    <div class="w-full h-[54px] sm:h-[76px] rounded-xl border border-dashed border-slate-700/80 bg-slate-900/50 flex flex-col items-center justify-center text-center relative overflow-hidden">
+      <span class="text-[10px] uppercase tracking-widest text-slate-500 font-semibold">Advertisement Space (728x90 / 320x50)</span>
+      <span class="text-xs text-slate-400">Paste Google AdSense or Adsterra Banner Code Here</span>
+    </div>
+  </div>
+
+  <!-- MAIN HEADER -->
+  <header class="w-full max-w-2xl mx-auto px-4 pt-4 pb-2 flex items-center justify-between">
+    <div class="flex items-center gap-2.5 cursor-pointer" onclick="showHome()">
+      <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-400 via-teal-500 to-indigo-600 flex items-center justify-center shadow-lg shadow-emerald-500/20">
+        <span class="text-xl">⚡</span>
+      </div>
+      <div>
+        <h1 class="font-display font-extrabold text-xl tracking-tight bg-gradient-to-r from-white via-slate-100 to-slate-300 bg-clip-text text-transparent">
+          BrainRush
+        </h1>
+        <p class="text-[11px] text-emerald-400 font-semibold tracking-wide uppercase" id="daily-edition-badge">Daily #1</p>
+      </div>
+    </div>
+
+    <div class="flex items-center gap-2">
+      <!-- Daily Streak Pill -->
+      <div class="flex items-center gap-1.5 bg-slate-800/80 border border-slate-700/70 px-3 py-1.5 rounded-full text-xs font-bold text-amber-400" title="Daily Play Streak">
+        <span>🔥</span>
+        <span id="header-streak">0</span>
+      </div>
+
+      <!-- Pro / Remove Ads Button -->
+      <button id="btn-pro-header" onclick="openProModal()" class="flex items-center gap-1 bg-gradient-to-r from-amber-500/20 to-orange-500/20 hover:from-amber-500/30 hover:to-orange-500/30 border border-amber-500/40 px-3 py-1.5 rounded-full text-xs font-bold text-amber-300 transition">
+        <span>👑</span>
+        <span class="hidden sm:inline">No Ads</span>
+      </button>
+
+      <!-- Sound Toggle -->
+      <button id="btn-sound" onclick="toggleSound()" class="w-9 h-9 rounded-full bg-slate-800/80 hover:bg-slate-700/80 border border-slate-700/70 flex items-center justify-center text-slate-200 transition" aria-label="Toggle Sound">
+        🔊
+      </button>
+    </div>
+  </header>
+
+  <!-- MAIN APPLICATION CONTAINER -->
+  <main class="flex-1 w-full max-w-2xl mx-auto px-4 py-4 flex flex-col justify-center">
+
+    <!-- ==================== 1. HOME / LANDING SCREEN ==================== -->
+    <section id="screen-home" class="glass-card rounded-3xl p-6 sm:p-8 animate-pop">
+      <div class="text-center mb-6">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/25 text-emerald-400 text-xs font-semibold mb-3">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+          <span id="live-players-count">1,482 players competing today</span>
+        </div>
+        <h2 class="font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-white mb-2">
+          60-Second Brain Sprint
+        </h2>
+        <p class="text-slate-400 text-sm sm:text-base max-w-md mx-auto">
+          10 rapid-fire puzzles testing logic, math, color reflexes, and pattern speed. Same challenge worldwide every 24 hours.
+        </p>
+      </div>
+
+      <!-- Primary Mode Cards -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
+        <!-- Daily Challenge Card -->
+        <button id="btn-start-daily" onclick="startGame('daily')" class="group relative overflow-hidden rounded-2xl p-5 text-left bg-gradient-to-br from-emerald-600 to-teal-700 hover:from-emerald-500 hover:to-teal-600 border border-emerald-400/30 shadow-xl shadow-emerald-950/50 transition-all">
+          <div class="flex items-center justify-between mb-3">
+            <span class="px-2.5 py-0.5 rounded-full bg-black/25 text-white text-[11px] font-bold uppercase tracking-wider">Ranked</span>
+            <span class="text-2xl group-hover:scale-110 transition-transform">🏆</span>
+          </div>
+          <h3 class="font-display text-xl font-bold text-white mb-1">Daily Challenge</h3>
+          <p id="daily-btn-subtext" class="text-emerald-100 text-xs leading-relaxed">
+            Compete on today's global board & share your score grid.
+          </p>
+        </button>
+
+        <!-- Endless Practice Card -->
+        <button onclick="startGame('endless')" class="group relative overflow-hidden rounded-2xl p-5 text-left bg-slate-800/90 hover:bg-slate-800 border border-slate-700 hover:border-violet-500/50 transition-all">
+          <div class="flex items-center justify-between mb-3">
+            <span class="px-2.5 py-0.5 rounded-full bg-violet-500/20 text-violet-300 text-[11px] font-bold uppercase tracking-wider">Unlimited</span>
+            <span class="text-2xl group-hover:scale-110 transition-transform">♾️</span>
+          </div>
+          <h3 class="font-display text-xl font-bold text-white mb-1">Endless Rush</h3>
+          <p class="text-slate-400 text-xs leading-relaxed">
+            Train your brain with infinite randomized rounds & beat your PB.
+          </p>
+        </button>
+      </div>
+
+      <!-- User Stats Summary Bar -->
+      <div class="grid grid-cols-3 gap-3 p-4 rounded-2xl bg-slate-900/70 border border-slate-800 text-center">
+        <div>
+          <p class="text-[11px] uppercase tracking-wider text-slate-500 font-semibold">Best Score</p>
+          <p id="stat-best-score" class="font-display text-xl font-extrabold text-white mt-0.5">0</p>
+        </div>
+        <div class="border-x border-slate-800">
+          <p class="text-[11px] uppercase tracking-wider text-slate-500 font-semibold">Daily Streak</p>
+          <p id="stat-streak" class="font-display text-xl font-extrabold text-amber-400 mt-0.5">0 Days</p>
+        </div>
+        <div>
+          <p class="text-[11px] uppercase tracking-wider text-slate-500 font-semibold">Peak Rank</p>
+          <p id="stat-peak-rank" class="font-display text-xl font-extrabold text-emerald-400 mt-0.5">—</p>
+        </div>
+      </div>
+
+      <!-- Already Played Daily Notice (Hidden unless completed today) -->
+      <div id="daily-completed-banner" class="hidden mt-4 p-4 rounded-2xl bg-indigo-950/60 border border-indigo-500/30 flex flex-col sm:flex-row items-center justify-between gap-3">
+        <div class="text-center sm:text-left">
+          <p class="text-xs font-bold text-indigo-300 uppercase tracking-wider">Today's Challenge Completed</p>
+          <p class="text-sm text-slate-300">Next challenge in <span id="next-daily-timer" class="font-mono font-bold text-white">00:00:00</span></p>
+        </div>
+        <button onclick="viewTodaysResult()" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold transition">
+          View & Share Result
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== 2. ACTIVE GAMEPLAY SCREEN ==================== -->
+    <section id="screen-game" class="hidden glass-card rounded-3xl p-5 sm:p-8">
+      <!-- Top HUD: Progress, Combo, Score -->
+      <div class="flex items-center justify-between gap-3 mb-4">
+        <div class="flex items-center gap-2">
+          <span id="hud-round" class="px-3 py-1 rounded-xl bg-slate-800 text-slate-200 font-display font-bold text-sm">
+            1 / 10
+          </span>
+          <span id="hud-combo" class="hidden px-2.5 py-1 rounded-xl bg-amber-500/20 border border-amber-500/40 text-amber-300 font-bold text-xs animate-bounce-short">
+            🔥 2x Combo
+          </span>
+        </div>
+
+        <div class="text-right">
+          <span class="text-[11px] uppercase tracking-wider text-slate-400 block">Score</span>
+          <span id="hud-score" class="font-display font-extrabold text-xl text-emerald-400">0</span>
+        </div>
+      </div>
+
+      <!-- Timer Progress Bar -->
+      <div class="w-full h-2.5 bg-slate-800 rounded-full overflow-hidden mb-6">
+        <div id="timer-bar" class="h-full bg-gradient-to-r from-emerald-400 via-amber-400 to-rose-500 transition-all duration-100 ease-linear" style="width: 100%"></div>
+      </div>
+
+      <!-- Category Badge & Prompt -->
+      <div class="text-center mb-6">
+        <span id="q-category" class="inline-block px-3 py-1 rounded-full bg-violet-500/15 border border-violet-500/30 text-violet-300 text-xs font-bold uppercase tracking-wider mb-3">
+          Logic Sequence
+        </span>
+        <h3 id="q-instruction" class="text-slate-300 text-sm sm:text-base font-medium mb-3">
+          Find the missing number in the pattern:
+        </h3>
+        <div id="q-display" class="min-h-[84px] flex items-center justify-center p-4 rounded-2xl bg-slate-900/90 border border-slate-800 font-display text-2xl sm:text-4xl font-extrabold tracking-wide text-white">
+          2, 6, 12, 20, ?
+        </div>
+      </div>
+
+      <!-- 4 Answer Buttons Grid -->
+      <div id="options-grid" class="grid grid-cols-2 gap-3 sm:gap-4 mb-5">
+        <!-- Populated dynamically by JS -->
+      </div>
+
+      <!-- Monetized Lifeline: Rewarded Ad for +10 Seconds / Hint -->
+      <div class="pt-3 border-t border-slate-800/80 flex items-center justify-between">
+        <button onclick="quitGame()" class="text-xs text-slate-500 hover:text-slate-300 font-medium transition">
+          ✕ Quit
+        </button>
+
+        <button id="btn-lifeline" onclick="triggerRewardedLifeline()" class="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/35 text-amber-300 text-xs font-bold transition">
+          <span>🎬</span>
+          <span>+10s & Eliminate 2 (Free Ad)</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== 3. RESULTS & VIRAL SHARE SCREEN ==================== -->
+    <section id="screen-results" class="hidden glass-card rounded-3xl p-6 sm:p-8 animate-pop">
+      <div class="text-center mb-5">
+        <span id="res-badge" class="inline-block px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 text-xs font-bold uppercase tracking-wider mb-2">
+          Top 4% Worldwide Today
+        </span>
+        <h2 id="res-title" class="font-display text-3xl sm:text-4xl font-extrabold text-white">
+          Genius Reflexes!
+        </h2>
+        <p class="text-slate-400 text-xs sm:text-sm mt-1">
+          Estimated Brain Speed IQ: <strong id="res-iq" class="text-white">134</strong>
+        </p>
+      </div>
+
+      <!-- Score & Accuracy Cards -->
+      <div class="grid grid-cols-3 gap-3 mb-5 text-center">
+        <div class="p-3.5 rounded-2xl bg-slate-900/80 border border-slate-800">
+          <span class="text-[11px] text-slate-400 uppercase font-semibold">Final Score</span>
+          <p id="res-score" class="font-display text-2xl font-extrabold text-emerald-400 mt-0.5">1,420</p>
+        </div>
+        <div class="p-3.5 rounded-2xl bg-slate-900/80 border border-slate-800">
+          <span class="text-[11px] text-slate-400 uppercase font-semibold">Accuracy</span>
+          <p id="res-accuracy" class="font-display text-2xl font-extrabold text-white mt-0.5">9/10</p>
+        </div>
+        <div class="p-3.5 rounded-2xl bg-slate-900/80 border border-slate-800">
+          <span class="text-[11px] text-slate-400 uppercase font-semibold">Avg Speed</span>
+          <p id="res-speed" class="font-display text-2xl font-extrabold text-amber-400 mt-0.5">2.4s</p>
+        </div>
+      </div>
+
+      <!-- Wordle-Style Shareable Emoji Grid Card -->
+      <div class="p-4 rounded-2xl bg-slate-950/90 border border-slate-800 mb-5 text-center">
+        <p class="text-xs text-slate-400 font-semibold uppercase tracking-wider mb-2">Your Shareable Score Card</p>
+        <pre id="share-grid-preview" class="font-mono text-sm sm:text-base text-slate-200 whitespace-pre-wrap leading-relaxed select-all">🧠 BrainRush #1
+Score: 1,420 (Top 4%)
+🟩🟩🟩🟩🟨🟩🟩🟩🟩🟩
+https://kostasal26.github.io/brainrush/</pre>
+      </div>
+
+      <!-- Viral Share Buttons -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 mb-5">
+        <button onclick="copyShareResult()" class="col-span-2 sm:col-span-2 py-3 px-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-sm flex items-center justify-center gap-2 shadow-lg shadow-emerald-500/20 transition">
+          <span>📋</span>
+          <span id="copy-btn-text">Copy & Challenge Friends</span>
+        </button>
+        <button onclick="shareWhatsApp()" class="py-3 px-3 rounded-xl bg-[#25D366]/20 hover:bg-[#25D366]/30 border border-[#25D366]/40 text-[#25D366] font-bold text-xs flex items-center justify-center gap-1.5 transition">
+          <span>💬</span> WhatsApp
+        </button>
+        <button onclick="shareTwitter()" class="py-3 px-3 rounded-xl bg-sky-500/20 hover:bg-sky-500/30 border border-sky-500/40 text-sky-300 font-bold text-xs flex items-center justify-center gap-1.5 transition">
+          <span>𝕏</span> Post
+        </button>
+      </div>
+
+      <!-- Double or Nothing Bonus Round (Rewarded Ad Hook) -->
+      <div id="bonus-round-box" class="p-4 rounded-2xl bg-gradient-to-r from-violet-950/80 to-fuchsia-950/80 border border-violet-500/40 mb-5 flex flex-col sm:flex-row items-center justify-between gap-3">
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-wider text-fuchsia-300">⚡ Bonus Multiplier</span>
+          <h4 class="font-bold text-white text-sm">Risk Round: +500 Bonus Points!</h4>
+          <p class="text-xs text-slate-300">Answer 1 ultra-fast tie-breaker question to climb the leaderboard.</p>
+        </div>
+        <button onclick="triggerBonusRoundAd()" class="w-full sm:w-auto whitespace-nowrap px-4 py-2.5 rounded-xl bg-gradient-to-r from-violet-500 to-fuchsia-500 hover:from-violet-400 hover:to-fuchsia-400 text-white font-bold text-xs shadow-lg transition">
+          🎬 Unlock Bonus
+        </button>
+      </div>
+
+      <!-- =====================================================================
+           HIGH-CONVERTING END-OF-ROUND DISPLAY AD SLOT (300x250 / Responsive)
+           Users pause here to read their score — highest RPM placement!
+      ====================================================================== -->
+      <div id="ad-results-container" class="w-full mb-5">
+        <div class="w-full min-h-[110px] rounded-2xl border border-dashed border-slate-700/80 bg-slate-900/60 p-3 flex flex-col items-center justify-center text-center">
+          <span class="text-[10px] uppercase tracking-widest text-slate-500 font-semibold">Sponsored / Display Ad (300x250 Responsive)</span>
+          <span class="text-xs text-slate-400 mt-1">High-CTR AdSense / Adsterra Placement</span>
+        </div>
+      </div>
+
+      <!-- Bottom Navigation -->
+      <div class="flex items-center justify-between gap-3">
+        <button onclick="showHome()" class="flex-1 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-sm transition">
+          ← Home
+        </button>
+        <button onclick="startGame('endless')" class="flex-1 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-sm transition">
+          Play Endless ♾️
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER WITH MANDATORY ADSENSE LEGAL LINKS -->
+  <footer class="w-full max-w-2xl mx-auto px-4 py-5 text-center text-xs text-slate-500">
+    <div class="flex flex-wrap items-center justify-center gap-4 mb-2">
+      <button onclick="openLegalModal('privacy')" class="hover:text-slate-300 transition">Privacy Policy</button>
+      <span>•</span>
+      <button onclick="openLegalModal('terms')" class="hover:text-slate-300 transition">Terms of Use</button>
+      <span>•</span>
+      <button onclick="openProModal()" class="text-amber-400/80 hover:text-amber-300 transition">Remove Ads (€2.99)</button>
+    </div>
+    <p>© 2026 BrainRush. Built for speed & cognitive training.</p>
+  </footer>
+
+  <!-- ==================== MODAL: SIMULATED REWARDED VIDEO AD ==================== -->
+  <div id="modal-rewarded-ad" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="glass-card max-w-md w-full rounded-3xl p-6 text-center border border-amber-500/30 animate-pop">
+      <div class="w-12 h-12 rounded-2xl bg-amber-500/20 text-amber-400 flex items-center justify-center text-2xl mx-auto mb-3">
+        🎬
+      </div>
+      <h3 class="font-display text-xl font-bold text-white mb-1">Sponsor Message</h3>
+      <p class="text-xs text-slate-400 mb-4">
+        Your reward unlocks in <span id="ad-countdown" class="font-bold text-amber-400 text-sm">3</span>s...
+      </p>
+
+      <!-- Placeholder for Rewarded Ad / Affiliate Offer (e.g. Adsterra Direct Link / Poki SDK / Sponsor Banner) -->
+      <div class="p-4 rounded-2xl bg-slate-900 border border-slate-700 mb-4">
+        <p class="text-xs font-bold text-emerald-400 uppercase mb-1">Sponsor / Affiliate Slot</p>
+        <p class="text-sm text-slate-200 font-medium mb-2">Train your memory & focus daily with BrainRush Pro!</p>
+        <p class="text-[11px] text-slate-400">Tip for owner: Connect Google AdSense Rewarded Ads, Adsterra Direct Link, or CrazyGames/Poki SDK here.</p>
+      </div>
+
+      <button id="btn-claim-reward" disabled onclick="claimRewardedAd()" class="w-full py-3 rounded-xl bg-slate-700 text-slate-400 font-bold text-sm transition cursor-not-allowed">
+        Please wait...
+      </button>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: PRO / REMOVE ADS UPGRADE ==================== -->
+  <div id="modal-pro" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="glass-card max-w-md w-full rounded-3xl p-6 relative animate-pop border border-amber-500/30">
+      <button onclick="closeModal('modal-pro')" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-slate-800 text-slate-400 hover:text-white flex items-center justify-center">✕</button>
+      <div class="text-center mb-5">
+        <span class="text-3xl">👑</span>
+        <h3 class="font-display text-2xl font-extrabold text-white mt-2">BrainRush Pro</h3>
+        <p class="text-xs text-slate-400 mt-1">One-time payment. Lifetime distraction-free training.</p>
+      </div>
+
+      <ul class="space-y-2.5 text-sm text-slate-200 mb-6">
+        <li class="flex items-center gap-2.5"><span class="text-emerald-400">✓</span> 100% Ad-Free Experience</li>
+        <li class="flex items-center gap-2.5"><span class="text-emerald-400">✓</span> Free +10s Lifelines without watching ads</li>
+        <li class="flex items-center gap-2.5"><span class="text-emerald-400">✓</span> Gold Pro Crown on your Shareable Score Card</li>
+      </ul>
+
+      <!-- Replace href below with your real Ko-fi / Stripe Payment Link / LemonSqueezy URL -->
+      <a href="https://ko-fi.com/" target="_blank" rel="noopener noreferrer" onclick="activateDemoPro()" class="block w-full py-3.5 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-slate-950 font-extrabold text-center text-sm shadow-lg shadow-amber-500/20 transition">
+        Unlock Pro — €2.99 (Lifetime)
+      </a>
+      <p class="text-[11px] text-center text-slate-500 mt-3">
+        (Demo mode: Clicking activates Pro preview locally. Link your Stripe/Ko-fi URL in code!)
+      </p>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: PRIVACY POLICY & TERMS ==================== -->
+  <div id="modal-legal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="glass-card max-w-lg w-full rounded-3xl p-6 relative max-h-[80vh] overflow-y-auto">
+      <button onclick="closeModal('modal-legal')" class="sticky top-0 float-right w-8 h-8 rounded-full bg-slate-800 text-slate-400 hover:text-white flex items-center justify-center">✕</button>
+      <h3 id="legal-title" class="font-display text-xl font-bold text-white mb-3">Privacy Policy</h3>
+      <div id="legal-content" class="text-xs text-slate-300 space-y-3 leading-relaxed">
+        <!-- Populated dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- CUSTOM TOAST NOTIFICATION -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-full bg-emerald-500 text-slate-950 font-bold text-xs shadow-2xl opacity-0 pointer-events-none transition-opacity duration-200">
+    Copied to clipboard!
+  </div>
+
+  <script>
+    /* =========================================================================
+       1. WEB AUDIO API SOUND ENGINE (Zero external MP3 dependencies!)
+    ========================================================================= */
+    const AudioEngine = {
+      ctx: null,
+      enabled: localStorage.getItem('br_sound') !== 'false',
+      init() {
+        if (!this.ctx) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (AudioCtx) this.ctx = new AudioCtx();
+        }
+        if (this.ctx && this.ctx.state === 'suspended') this.ctx.resume();
+      },
+      playTone(freq, type = 'sine', duration = 0.12, vol = 0.15, delay = 0) {
+        if (!this.enabled) return;
+        this.init();
+        if (!this.ctx) return;
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, this.ctx.currentTime + delay);
+        gain.gain.setValueAtTime(vol, this.ctx.currentTime + delay);
+        gain.gain.exponentialRampToValueAtTime(0.001, this.ctx.currentTime + delay + duration);
+        osc.connect(gain);
+        gain.connect(this.ctx.destination);
+        osc.start(this.ctx.currentTime + delay);
+        osc.stop(this.ctx.currentTime + delay + duration);
+      },
+      correct(streak) {
+        const base = 523.25 + Math.min(streak, 8) * 45;
+        this.playTone(base, 'triangle', 0.12, 0.18, 0);
+        this.playTone(base * 1.25, 'sine', 0.18, 0.18, 0.07);
+      },
+      wrong() {
+        this.playTone(180, 'sawtooth', 0.18, 0.16, 0);
+        this.playTone(135, 'sawtooth', 0.25, 0.16, 0.1);
+      },
+      tick() {
+        this.playTone(880, 'sine', 0.04, 0.05, 0);
+      },
+      victory() {
+        [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => {
+          this.playTone(f, 'triangle', 0.25, 0.18, i * 0.09);
+        });
+      }
+    };
+
+    function toggleSound() {
+      AudioEngine.enabled = !AudioEngine.enabled;
+      localStorage.setItem('br_sound', AudioEngine.enabled);
+      document.getElementById('btn-sound').textContent = AudioEngine.enabled ? '🔊' : '🔇';
+      if (AudioEngine.enabled) AudioEngine.playTone(660, 'sine', 0.1, 0.12);
+    }
+
+    /* =========================================================================
+       2. DETERMINISTIC DAILY SEED & DATE HELPERS
+    ========================================================================= */
+    const LAUNCH_EPOCH = new Date('2026-01-01T00:00:00Z').getTime();
+    function getTodayInfo() {
+      const now = new Date();
+      const dateStr = now.toISOString().split('T')[0]; // YYYY-MM-DD
+      const dayNumber = Math.max(1, Math.floor((Date.now() - LAUNCH_EPOCH) / 86400000));
+      let seed = 0;
+      for (let i = 0; i < dateStr.length; i++) {
+        seed = ((seed << 5) - seed) + dateStr.charCodeAt(i);
+        seed |= 0;
+      }
+      return { dateStr, dayNumber, seed: Math.abs(seed) || 1337 };
+    }
+
+    class SeededRNG {
+      constructor(seed) { this.seed = seed % 2147483647; if (this.seed <= 0) this.seed += 2147483646; }
+      next() { this.seed = (this.seed * 16807) % 2147483647; return (this.seed - 1) / 2147483646; }
+      int(min, max) { return Math.floor(this.next() * (max - min + 1)) + min; }
+      pick(arr) { return arr[this.int(0, arr.length - 1)]; }
+      shuffle(arr) {
+        const copy = [...arr];
+        for (let i = copy.length - 1; i > 0; i--) {
+          const j = Math.floor(this.next() * (i + 1));
+          [copy[i], copy[j]] = [copy[j], copy[i]];
+        }
+        return copy;
+      }
+    }
+
+    /* =========================================================================
+       3. PROCEDURAL BRAIN CHALLENGE GENERATOR (5 Engaging Categories)
+    ========================================================================= */
+    function generateQuestion(rng, roundIndex) {
+      const types = ['math', 'sequence', 'stroop', 'oddOneOut', 'anagram'];
+      const type = types[roundIndex % types.length];
+      const difficulty = Math.floor(roundIndex / 3) + 1;
+
+      if (type === 'math') {
+        const a = rng.int(12 * difficulty, 35 * difficulty);
+        const b = rng.int(7, 29 * difficulty);
+        const isSub = rng.next() > 0.5;
+        const ans = isSub ? a - b : a + b;
+        const distractors = new Set([ans + 10, ans - 10, ans + rng.int(1, 5), ans - rng.int(1, 5)]);
+        distractors.delete(ans);
+        const options = rng.shuffle([ans, ...Array.from(distractors).slice(0, 3)]).map(String);
+        return {
+          category: '⚡ Speed Arithmetic',
+          instruction: 'Solve as fast as possible:',
+          html: `<span>${a} ${isSub ? '−' : '+'} ${b} = ?</span>`,
+          options,
+          correctIndex: options.indexOf(String(ans))
+        };
+      }
+
+      if (type === 'sequence') {
+        const start = rng.int(2, 12);
+        const step = rng.int(3, 9) * difficulty;
+        const mult = roundIndex >= 6 ? 2 : 1;
+        const seq = [];
+        let curr = start;
+        for (let i = 0; i < 5; i++) {
+          seq.push(curr);
+          curr = mult === 2 ? curr * 2 : curr + step;
+        }
+        const ans = seq[4];
+        const distractors = new Set([ans + step, ans - step, ans + 2, ans * 2]);
+        distractors.delete(ans);
+        const options = rng.shuffle([ans, ...Array.from(distractors).slice(0, 3)]).map(String);
+        return {
+          category: '🔢 Number Logic',
+          instruction: 'Find the missing number:',
+          html: `<span>${seq[0]}, ${seq[1]}, ${seq[2]}, ${seq[3]}, <span class="text-emerald-400">?</span></span>`,
+          options,
+          correctIndex: options.indexOf(String(ans))
+        };
+      }
+
+      if (type === 'stroop') {
+        const colors = [
+          { name: 'RED', hex: '#f43f5e' },
+          { name: 'BLUE', hex: '#38bdf8' },
+          { name: 'GREEN', hex: '#10b981' },
+          { name: 'YELLOW', hex: '#facc15' }
+        ];
+        const wordObj = rng.pick(colors);
+        let inkObj = rng.pick(colors);
+        while (inkObj.name === wordObj.name) inkObj = rng.pick(colors);
+        const options = rng.shuffle(colors.map(c => c.name));
+        return {
+          category: '🎨 Stroop Reflex',
+          instruction: 'Tap the INK COLOR (ignore the word!):',
+          html: `<span style="color: ${inkObj.hex}; letter-spacing: 0.08em;">${wordObj.name}</span>`,
+          options,
+          correctIndex: options.indexOf(inkObj.name)
+        };
+      }
+
+      if (type === 'oddOneOut') {
+        const pairs = [
+          ['💎', '🔷'], ['🍀', '🌿'], ['🦊', '🐺'], ['🚀', '🛸'],
+          ['⚡', '✨'], ['🎯', '🎱'], ['🧠', '🫀'], ['👑', '🎩']
+        ];
+        const [majority, odd] = rng.pick(pairs);
+        const oddPos = rng.int(0, 3);
+        const options = [0, 1, 2, 3].map(i => i === oddPos ? odd : majority);
+        return {
+          category: '👁️ Visual Pattern',
+          instruction: 'Spot the odd symbol out:',
+          html: `<span class="text-lg text-slate-400 font-sans font-medium">Tap the symbol that doesn't belong below</span>`,
+          options,
+          correctIndex: oddPos
+        };
+      }
+
+      // Word Scramble / Anagram
+      const words = [
+        'BRAIN', 'LOGIC', 'SPEED', 'FOCUS', 'SPARK', 'POWER',
+        'SMART', 'THINK', 'SHARP', 'QUICK', 'FLASH', 'GENIUS'
+      ];
+      const word = rng.pick(words);
+      let scrambled = rng.shuffle(word.split('')).join('');
+      if (scrambled === word) scrambled = word.split('').reverse().join('');
+      const distractors = rng.shuffle(words.filter(w => w !== word)).slice(0, 3);
+      const options = rng.shuffle([word, ...distractors]);
+      return {
+        category: '🔤 Word Scramble',
+        instruction: 'Unscramble the letters:',
+        html: `<span class="tracking-[0.25em] text-amber-300">${scrambled}</span>`,
+        options,
+        correctIndex: options.indexOf(word)
+      };
+    }
+
+    /* =========================================================================
+       4. GAME STATE & CORE ENGINE
+    ========================================================================= */
+    const State = {
+      mode: 'daily', // 'daily' | 'endless' | 'bonus'
+      questions: [],
+      currentIndex: 0,
+      score: 0,
+      streak: 0,
+      results: [], // '🟩' | '🟨' | '🟥'
+      responseTimes: [],
+      timerInterval: null,
+      timeLeft: 12.0,
+      maxTime: 12.0,
+      questionStartTime: 0,
+      locked: false,
+      lifelineUsed: false,
+      pendingRewardType: null,
+      isPro: localStorage.getItem('br_pro') === 'true'
+    };
+
+    function initApp() {
+      const today = getTodayInfo();
+      document.getElementById('daily-edition-badge').textContent = `Daily #${today.dayNumber}`;
+      document.getElementById('btn-sound').textContent = AudioEngine.enabled ? '🔊' : '🔇';
+
+      if (State.isPro) applyProUI();
+      updateHomeStats();
+      startMidnightCountdown();
+    }
+
+    function applyProUI() {
+      document.getElementById('ad-top-container').classList.add('hidden');
+      document.getElementById('ad-results-container').classList.add('hidden');
+      document.getElementById('btn-pro-header').innerHTML = '<span>👑</span><span>PRO</span>';
+    }
+
+    function updateHomeStats() {
+      const best = parseInt(localStorage.getItem('br_best_score') || '0', 10);
+      const streak = parseInt(localStorage.getItem('br_daily_streak') || '0', 10);
+      const peakRank = localStorage.getItem('br_peak_rank') || '—';
+
+      document.getElementById('stat-best-score').textContent = best.toLocaleString();
+      document.getElementById('stat-streak').textContent = `${streak} Day${streak === 1 ? '' : 's'}`;
+      document.getElementById('header-streak').textContent = streak;
+      document.getElementById('stat-peak-rank').textContent = peakRank;
+
+      const today = getTodayInfo();
+      const savedToday = localStorage.getItem(`br_daily_${today.dateStr}`);
+      if (savedToday) {
+        document.getElementById('daily-completed-banner').classList.remove('hidden');
+        document.getElementById('daily-btn-subtext').textContent = 'Completed today! Replay for fun or view score.';
+      }
+    }
+
+    function startGame(mode) {
+      AudioEngine.init();
+      State.mode = mode;
+      State.currentIndex = 0;
+      State.score = 0;
+      State.streak = 0;
+      State.results = [];
+      State.responseTimes = [];
+      State.lifelineUsed = false;
+
+      const today = getTodayInfo();
+      const rng = mode === 'daily' ? new SeededRNG(today.seed) : new SeededRNG(Date.now());
+      State.questions = Array.from({ length: 10 }, (_, i) => generateQuestion(rng, i));
+
+      document.getElementById('btn-lifeline').disabled = false;
+      document.getElementById('btn-lifeline').classList.remove('opacity-40', 'cursor-not-allowed');
+      document.getElementById('bonus-round-box').classList.remove('hidden');
+
+      switchScreen('screen-game');
+      renderQuestion();
+    }
+
+    function renderQuestion() {
+      State.locked = false;
+      const q = State.questions[State.currentIndex];
+      const total = State.mode === 'endless' ? '∞' : State.questions.length;
+
+      document.getElementById('hud-round').textContent = `${State.currentIndex + 1} / ${total}`;
+      document.getElementById('hud-score').textContent = State.score.toLocaleString();
+
+      const comboBadge = document.getElementById('hud-combo');
+      if (State.streak >= 2) {
+        const mult = State.streak >= 5 ? '3x' : State.streak >= 3 ? '2x' : '1.5x';
+        comboBadge.textContent = `🔥 ${mult} Combo`;
+        comboBadge.classList.remove('hidden');
+      } else {
+        comboBadge.classList.add('hidden');
+      }
+
+      document.getElementById('q-category').textContent = q.category;
+      document.getElementById('q-instruction').textContent = q.instruction;
+      document.getElementById('q-display').innerHTML = q.html;
+
+      const grid = document.getElementById('options-grid');
+      grid.innerHTML = '';
+      q.options.forEach((opt, idx) => {
+        const btn = document.createElement('button');
+        btn.className = 'btn-option p-4 sm:p-5 rounded-2xl bg-slate-800/90 hover:bg-slate-700/90 border border-slate-700 hover:border-emerald-400/50 font-display text-xl sm:text-2xl font-bold text-white shadow-md';
+        btn.textContent = opt;
+        btn.onclick = () => handleAnswer(idx, btn);
+        grid.appendChild(btn);
+      });
+
+      // Reset Timer (12s per question, slightly faster in later rounds)
+      State.maxTime = Math.max(8, 12 - Math.floor(State.currentIndex / 4));
+      State.timeLeft = State.maxTime;
+      State.questionStartTime = performance.now();
+      startQuestionTimer();
+    }
+
+    function startQuestionTimer() {
+      clearInterval(State.timerInterval);
+      const bar = document.getElementById('timer-bar');
+      bar.style.width = '100%';
+
+      let lastWholeSecond = Math.ceil(State.timeLeft);
+      State.timerInterval = setInterval(() => {
+        State.timeLeft -= 0.1;
+        const pct = Math.max(0, (State.timeLeft / State.maxTime) * 100);
+        bar.style.width = `${pct}%`;
+
+        const currentWhole = Math.ceil(State.timeLeft);
+        if (currentWhole <= 3 && currentWhole < lastWholeSecond && currentWhole > 0) {
+          AudioEngine.tick();
+        }
+        lastWholeSecond = currentWhole;
+
+        if (State.timeLeft <= 0) {
+          clearInterval(State.timerInterval);
+          handleTimeout();
+        }
+      }, 100);
+    }
+
+    function handleAnswer(selectedIndex, btnEl) {
+      if (State.locked) return;
+      State.locked = true;
+      clearInterval(State.timerInterval);
+
+      const q = State.questions[State.currentIndex];
+      const elapsedSec = (performance.now() - State.questionStartTime) / 1000;
+      State.responseTimes.push(elapsedSec);
+
+      const buttons = document.querySelectorAll('#options-grid button');
+
+      if (selectedIndex === q.correctIndex) {
+        // Correct!
+        State.streak++;
+        AudioEngine.correct(State.streak);
+
+        const speedBonus = Math.round(Math.max(0, State.timeLeft) * 12);
+        const mult = State.streak >= 5 ? 2.0 : State.streak >= 3 ? 1.5 : 1.0;
+        const gained = Math.round((100 + speedBonus) * mult);
+        State.score += gained;
+
+        // Green emoji if fast (< 3.5s), Yellow if slower
+        State.results.push(elapsedSec < 3.5 ? '🟩' : '🟨');
+
+        btnEl.classList.remove('bg-slate-800/90', 'border-slate-700');
+        btnEl.classList.add('bg-emerald-500', 'border-emerald-300', 'text-slate-950');
+      } else {
+        // Wrong!
+        State.streak = 0;
+        AudioEngine.wrong();
+        State.results.push('🟥');
+
+        btnEl.classList.remove('bg-slate-800/90', 'border-slate-700');
+        btnEl.classList.add('bg-rose-600', 'border-rose-400', 'animate-shake');
+
+        // Highlight correct button
+        buttons[q.correctIndex].classList.remove('bg-slate-800/90', 'border-slate-700');
+        buttons[q.correctIndex].classList.add('bg-emerald-600/80', 'border-emerald-400');
+      }
+
+      document.getElementById('hud-score').textContent = State.score.toLocaleString();
+
+      setTimeout(() => nextStep(), 650);
+    }
+
+    function handleTimeout() {
+      if (State.locked) return;
+      State.locked = true;
+      State.streak = 0;
+      State.results.push('🟥');
+      State.responseTimes.push(State.maxTime);
+      AudioEngine.wrong();
+
+      const q = State.questions[State.currentIndex];
+      const buttons = document.querySelectorAll('#options-grid button');
+      buttons[q.correctIndex].classList.add('bg-emerald-600/80', 'border-emerald-400');
+
+      setTimeout(() => nextStep(), 700);
+    }
+
+    function nextStep() {
+      if (State.mode === 'bonus') {
+        // Bonus round complete!
+        if (State.results[State.results.length - 1] !== '🟥') {
+          State.score += 500;
+          showToast('🎉 +500 Bonus Points Added!');
+        } else {
+          showToast('Missed the bonus question!');
+        }
+        finishGame(true);
+        return;
+      }
+
+      State.currentIndex++;
+
+      if (State.mode === 'endless') {
+        // Keep generating infinite questions until user gets 3 wrong or quits
+        const mistakes = State.results.filter(r => r === '🟥').length;
+        if (mistakes >= 3) {
+          finishGame();
+        } else {
+          State.questions.push(generateQuestion(new SeededRNG(Date.now() + State.currentIndex), State.currentIndex));
+          renderQuestion();
+        }
+        return;
+      }
+
+      if (State.currentIndex < State.questions.length) {
+        renderQuestion();
+      } else {
+        finishGame();
+      }
+    }
+
+    function finishGame(fromBonus = false) {
+      clearInterval(State.timerInterval);
+      AudioEngine.victory();
+
+      const totalQ = State.results.length;
+      const correctCount = State.results.filter(r => r !== '🟥').length;
+      const avgSpeed = State.responseTimes.length
+        ? (State.responseTimes.reduce((a, b) => a + b, 0) / State.responseTimes.length).toFixed(1)
+        : '2.5';
+
+      // Calculate Percentile & Estimated IQ
+      const percentile = Math.min(99, Math.max(12, Math.round((State.score / 2200) * 100)));
+      const topPct = Math.max(1, 100 - percentile);
+      const estIQ = Math.min(156, Math.max(92, 95 + Math.round(State.score / 38)));
+
+      const title =
+        State.score >= 1600 ? 'Superhuman Brain! 🧠⚡' :
+        State.score >= 1100 ? 'Genius Reflexes! 🔥' :
+        State.score >= 700 ? 'Sharp Mind! 🎯' : 'Good Warmup! 💪';
+
+      document.getElementById('res-badge').textContent = `Top ${topPct}% Worldwide Today`;
+      document.getElementById('res-title').textContent = title;
+      document.getElementById('res-iq').textContent = estIQ;
+      document.getElementById('res-score').textContent = State.score.toLocaleString();
+      document.getElementById('res-accuracy').textContent = `${correctCount}/${totalQ}`;
+      document.getElementById('res-speed').textContent = `${avgSpeed}s`;
+
+      // Generate Wordle-style share text
+      const today = getTodayInfo();
+      const crown = State.isPro ? '👑 ' : '';
+      const headerLabel = State.mode === 'daily' ? `BrainRush #${today.dayNumber}` : 'BrainRush Endless';
+      const emojiRow = State.results.slice(0, 10).join('');
+      const shareText = `🧠 ${crown}${headerLabel}\nScore: ${State.score.toLocaleString()} (Top ${topPct}%)\n${emojiRow}\nCan you beat me? 👇\nhttps://kostasal26.github.io/brainrush/`;
+
+      document.getElementById('share-grid-preview').textContent = shareText;
+
+      // Save stats to localStorage
+      const prevBest = parseInt(localStorage.getItem('br_best_score') || '0', 10);
+      if (State.score > prevBest) {
+        localStorage.setItem('br_best_score', State.score);
+        localStorage.setItem('br_peak_rank', `Top ${topPct}%`);
+      }
+
+      if (State.mode === 'daily' && !fromBonus) {
+        const alreadyPlayed = localStorage.getItem(`br_daily_${today.dateStr}`);
+        if (!alreadyPlayed) {
+          const curStreak = parseInt(localStorage.getItem('br_daily_streak') || '0', 10) + 1;
+          localStorage.setItem('br_daily_streak', curStreak);
+        }
+        localStorage.setItem(`br_daily_${today.dateStr}`, JSON.stringify({
+          score: State.score,
+          topPct,
+          correctCount,
+          totalQ,
+          avgSpeed,
+          estIQ,
+          shareText
+        }));
+      }
+
+      updateHomeStats();
+      switchScreen('screen-results');
+
+      if (State.score >= 900 && typeof confetti === 'function') {
+        confetti({ particleCount: 75, spread: 65, origin: { y: 0.6 } });
+      }
+    }
+
+    function viewTodaysResult() {
+      const today = getTodayInfo();
+      const saved = JSON.parse(localStorage.getItem(`br_daily_${today.dateStr}`) || 'null');
+      if (!saved) return;
+
+      document.getElementById('res-badge').textContent = `Top ${saved.topPct}% Worldwide Today`;
+      document.getElementById('res-title').textContent = 'Today’s Official Score';
+      document.getElementById('res-iq').textContent = saved.estIQ;
+      document.getElementById('res-score').textContent = saved.score.toLocaleString();
+      document.getElementById('res-accuracy').textContent = `${saved.correctCount}/${saved.totalQ}`;
+      document.getElementById('res-speed').textContent = `${saved.avgSpeed}s`;
+      document.getElementById('share-grid-preview').textContent = saved.shareText;
+      document.getElementById('bonus-round-box').classList.add('hidden');
+
+      switchScreen('screen-results');
+    }
+
+    /* =========================================================================
+       5. REWARDED AD LIFELINES & BONUS ROUND MONETIZATION HOOKS
+    ========================================================================= */
+    function triggerRewardedLifeline() {
+      if (State.lifelineUsed || State.locked) return;
+      if (State.isPro) {
+        applyLifelineEffect();
+        return;
+      }
+      clearInterval(State.timerInterval);
+      State.pendingRewardType = 'lifeline';
+      openRewardedAdModal();
+    }
+
+    function triggerBonusRoundAd() {
+      if (State.isPro) {
+        startBonusRound();
+        return;
+      }
+      State.pendingRewardType = 'bonus';
+      openRewardedAdModal();
+    }
+
+    function openRewardedAdModal() {
+      const modal = document.getElementById('modal-rewarded-ad');
+      const btn = document.getElementById('btn-claim-reward');
+      const countEl = document.getElementById('ad-countdown');
+
+      modal.classList.remove('hidden');
+      btn.disabled = true;
+      btn.className = 'w-full py-3 rounded-xl bg-slate-700 text-slate-400 font-bold text-sm transition cursor-not-allowed';
+      btn.textContent = 'Please wait...';
+
+      let sec = 3;
+      countEl.textContent = sec;
+      const adTimer = setInterval(() => {
+        sec--;
+        countEl.textContent = Math.max(0, sec);
+        if (sec <= 0) {
+          clearInterval(adTimer);
+          btn.disabled = false;
+          btn.className = 'w-full py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-sm transition cursor-pointer';
+          btn.textContent = '✓ Claim Reward & Continue';
+        }
+      }, 1000);
+    }
+
+    function claimRewardedAd() {
+      closeModal('modal-rewarded-ad');
+      if (State.pendingRewardType === 'lifeline') {
+        applyLifelineEffect();
+      } else if (State.pendingRewardType === 'bonus') {
+        startBonusRound();
+      }
+    }
+
+    function applyLifelineEffect() {
+      State.lifelineUsed = true;
+      const lifelineBtn = document.getElementById('btn-lifeline');
+      lifelineBtn.disabled = true;
+      lifelineBtn.classList.add('opacity-40', 'cursor-not-allowed');
+
+      // Add +10s and eliminate 2 wrong answers
+      State.timeLeft = Math.min(State.maxTime + 10, State.timeLeft + 10);
+      State.maxTime = Math.max(State.maxTime, State.timeLeft);
+
+      const q = State.questions[State.currentIndex];
+      const buttons = Array.from(document.querySelectorAll('#options-grid button'));
+      let eliminated = 0;
+      buttons.forEach((b, idx) => {
+        if (idx !== q.correctIndex && eliminated < 2) {
+          b.disabled = true;
+          b.classList.add('opacity-20', 'pointer-events-none');
+          eliminated++;
+        }
+      });
+
+      showToast('⚡ +10 Seconds & 2 Wrong Answers Removed!');
+      startQuestionTimer();
+    }
+
+    function startBonusRound() {
+      document.getElementById('bonus-round-box').classList.add('hidden');
+      State.mode = 'bonus';
+      const bonusQ = generateQuestion(new SeededRNG(Date.now()), 9);
+      bonusQ.category = '🔥 +500 PTS RISK ROUND';
+      State.questions = [bonusQ];
+      State.currentIndex = 0;
+      switchScreen('screen-game');
+      renderQuestion();
+    }
+
+    /* =========================================================================
+       6. VIRAL SHARING & NAVIGATION HELPERS
+    ========================================================================= */
+    function copyShareResult() {
+      const text = document.getElementById('share-grid-preview').textContent;
+      if (navigator.share) {
+        navigator.share({ title: 'BrainRush Score', text }).catch(() => fallbackCopy(text));
+      } else {
+        fallbackCopy(text);
+      }
+    }
+
+    function fallbackCopy(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      showToast('📋 Score copied! Paste it in your group chat!');
+    }
+
+    function shareWhatsApp() {
+      const text = encodeURIComponent(document.getElementById('share-grid-preview').textContent);
+      window.open(`https://api.whatsapp.com/send?text=${text}`, '_blank');
+    }
+
+    function shareTwitter() {
+      const text = encodeURIComponent(document.getElementById('share-grid-preview').textContent);
+      window.open(`https://twitter.com/intent/tweet?text=${text}`, '_blank');
+    }
+
+    function switchScreen(id) {
+      ['screen-home', 'screen-game', 'screen-results'].forEach(s => {
+        document.getElementById(s).classList.add('hidden');
+      });
+      document.getElementById(id).classList.remove('hidden');
+    }
+
+    function showHome() {
+      clearInterval(State.timerInterval);
+      updateHomeStats();
+      switchScreen('screen-home');
+    }
+
+    function quitGame() {
+      clearInterval(State.timerInterval);
+      showHome();
+    }
+
+    function openProModal() {
+      document.getElementById('modal-pro').classList.remove('hidden');
+    }
+
+    function activateDemoPro() {
+      localStorage.setItem('br_pro', 'true');
+      State.isPro = true;
+      applyProUI();
+      closeModal('modal-pro');
+      showToast('👑 BrainRush Pro Activated!');
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.add('hidden');
+    }
+
+    function openLegalModal(type) {
+      const title = document.getElementById('legal-title');
+      const content = document.getElementById('legal-content');
+      if (type === 'privacy') {
+        title.textContent = 'Privacy Policy';
+        content.innerHTML = `
+          <p><strong>1. Data Storage:</strong> BrainRush stores your game streaks, high scores, and sound preferences locally in your browser via LocalStorage. We do not require account registration or collect personal identifiable information.</p>
+          <p><strong>2. Third-Party Advertising:</strong> We use third-party advertising partners (such as Google AdSense) to serve ads when you visit our website. These companies may use cookies or web beacons to serve ads based on your prior visits to this or other websites.</p>
+          <p><strong>3. Opt-Out:</strong> Users may opt out of personalized advertising by visiting Google's Ads Settings.</p>
+        `;
+      } else {
+        title.textContent = 'Terms of Use';
+        content.innerHTML = `
+          <p><strong>1. Entertainment Purpose:</strong> BrainRush and its estimated Brain Speed IQ score are provided strictly for entertainment and casual cognitive training purposes.</p>
+          <p><strong>2. Fair Play:</strong> Automated scripts or bots are prohibited from manipulating daily challenge scores.</p>
+        `;
+      }
+      document.getElementById('modal-legal').classList.remove('hidden');
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.remove('opacity-0');
+      setTimeout(() => toast.classList.add('opacity-0'), 2600);
+    }
+
+    function startMidnightCountdown() {
+      setInterval(() => {
+        const now = new Date();
+        const tomorrow = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate() + 1));
+        const diff = tomorrow - now;
+        const h = String(Math.floor(diff / 3600000)).padStart(2, '0');
+        const m = String(Math.floor((diff % 3600000) / 60000)).padStart(2, '0');
+        const s = String(Math.floor((diff % 60000) / 1000)).padStart(2, '0');
+        const el = document.getElementById('next-daily-timer');
+        if (el) el.textContent = `${h}:${m}:${s}`;
+      }, 1000);
+    }
+
+    window.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>
