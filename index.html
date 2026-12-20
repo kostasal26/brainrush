@@ -4,6 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#101426">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="description" content="BrainRush — daily brain challenges, logic puzzles and number games.">
 <title>BrainRush — Daily Brain Challenge</title>
 <style>
@@ -76,5 +82,6 @@ updateBest();startPractice();
 </script>
 <footer style="text-align:center;padding:18px;font-size:14px;opacity:.8"><a href="about.html" style="color:inherit">About</a> · <a href="privacy.html" style="color:inherit">Privacy</a></footer>
 <script data-goatcounter="https://brainrush.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script>if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").catch(()=>{})}</script>
 </body>
 </html>
